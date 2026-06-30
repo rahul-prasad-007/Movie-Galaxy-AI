@@ -53,10 +53,10 @@ export default function LandingFeatures() {
   return (
     <section
       id="landing-features"
-      className="relative w-full scroll-mt-28 bg-transparent py-20"
+      className="relative w-full scroll-mt-28 bg-transparent py-14 sm:py-20"
       aria-labelledby="features-heading"
     >
-      <div className="relative mx-auto max-w-7xl px-6 md:px-12 lg:px-20">
+      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 md:px-12 lg:px-20">
         <header className="mx-auto max-w-4xl text-center">
           <p className="text-sm font-semibold uppercase tracking-[0.35em] text-purple-400">
             FEATURES

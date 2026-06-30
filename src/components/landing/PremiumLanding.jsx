@@ -15,7 +15,7 @@ export default function PremiumLanding({ onBrowse, onTryAI, onOpenFeedbacks }) {
   }, [])
 
   return (
-    <div className="landing-root relative flex min-h-screen flex-col bg-black font-sans text-white antialiased">
+    <div className="landing-root relative flex min-h-screen flex-col overflow-x-clip bg-black font-sans text-white antialiased">
       <div className="pointer-events-none fixed inset-0 z-0">
         <div
           className="absolute inset-0 bg-cover bg-center bg-no-repeat"
@@ -27,7 +27,7 @@ export default function PremiumLanding({ onBrowse, onTryAI, onOpenFeedbacks }) {
       <div className="relative z-10 flex min-h-screen flex-col">
         <LandingNavbar />
 
-        <main id="landing-home" className="flex flex-1 scroll-mt-28 flex-col">
+        <main id="landing-home" className="flex flex-1 scroll-mt-[5.5rem] flex-col">
           <LandingHero onBrowse={onBrowse} onTryAI={onTryAI} />
           <InteractiveAstroBackdrop>
             <LandingFeatures />

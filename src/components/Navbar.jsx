@@ -1,19 +1,17 @@
 export default function Navbar({ onBack, onOpenAIMode, showAIModeButton }) {
   return (
-    <header className="navbar">
-      {onBack ?
-        <div className="navbar-back">
+    <header className="navbar navbar--sticky">
+      <div className="navbar-topbar">
+        {onBack ?
           <button type="button" className="navbar-back-btn" onClick={onBack}>
             ← Back
           </button>
-        </div>
-      : null}
-      <div className="navbar-toolbar">
+        : <span className="navbar-topbar-slot" aria-hidden />}
         {showAIModeButton ?
           <button type="button" className="ai-mode-navbar-btn" onClick={onOpenAIMode}>
             ✨ AI Mode
           </button>
-        : null}
+        : <span className="navbar-topbar-slot" aria-hidden />}
       </div>
       <div className="navbar-hero">
         <span className="navbar-logo" aria-hidden>

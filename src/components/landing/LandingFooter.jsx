@@ -9,7 +9,7 @@ export default function LandingFooter() {
         aria-hidden
       />
 
-      <div className="relative mx-auto max-w-7xl px-6 pb-14 pt-16 md:px-12 lg:px-20">
+      <div className="relative mx-auto max-w-7xl px-4 pb-12 pt-12 sm:px-6 md:px-12 md:pb-14 md:pt-16 lg:px-20">
         <div className="grid grid-cols-1 gap-12 sm:grid-cols-2 lg:grid-cols-5 lg:gap-10 xl:gap-14">
           {/* Brand */}
           <div className="sm:col-span-2 lg:col-span-1 lg:max-w-[16.5rem]">

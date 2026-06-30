@@ -8,7 +8,6 @@ import Navbar from '../components/Navbar'
 import SearchBar from '../components/SearchBar'
 import TrailerModal from '../components/TrailerModal'
 import Watchlist from '../components/Watchlist'
-import useSearchHistory from '../hooks/useSearchHistory'
 import { enrichRecommendationItems } from '../utils/enrichAiMovies'
 import { fetchGroqMovieRecommendations } from '../utils/groq'
 import useDebounce from '../hooks/useDebounce'
@@ -44,7 +43,6 @@ async function enrichMovieCard(movie, isMain = false) {
 }
 
 export default function HomePage({ launchWithAi = false, onBack }) {
-  const { recordSearchedMovie, recordExploredGenre } = useSearchHistory()
   const { watchlist, addToWatchlist, clearWatchlist } = useWatchlist()
   const resultsRef = useRef(null)
   const [movieInput, setMovieInput] = useState('')
@@ -148,7 +146,6 @@ export default function HomePage({ launchWithAi = false, onBack }) {
           movies,
           genre || year ? 'Filtered picks' : '',
         )
-        if (genre) recordExploredGenre(genre)
       } catch (fetchError) {
         console.error('Filtered movies error:', fetchError)
         setError('Unable to load filtered movies right now.')
@@ -159,7 +156,7 @@ export default function HomePage({ launchWithAi = false, onBack }) {
     }
 
     loadFilteredMovies()
-  }, [genre, year, recordExploredGenre, loadCardsFromMovies])
+  }, [genre, year, loadCardsFromMovies])
 
   const searchMovie = useCallback(
     async (overrideQuery) => {
@@ -189,8 +186,6 @@ export default function HomePage({ launchWithAi = false, onBack }) {
           setMovieCards([])
           return
         }
-
-        recordSearchedMovie(movie)
 
         const details = await fetchMovieDetails(movie.id)
         const baseCast = await fetchCast(movie.id)
@@ -224,7 +219,7 @@ export default function HomePage({ launchWithAi = false, onBack }) {
         setLoading(false)
       }
     },
-    [movieInput, year, genre, recordSearchedMovie, scrollToResults],
+    [movieInput, year, genre, scrollToResults],
   )
 
   const speechLang =
@@ -426,9 +421,9 @@ export default function HomePage({ launchWithAi = false, onBack }) {
         : <motion.div
             key="ai-mode"
             className="mode-panel mode-panel--ai"
-            initial={{ opacity: 0, x: 14 }}
-            animate={{ opacity: 1, x: 0 }}
-            exit={{ opacity: 0, x: -10 }}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
             transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
           >
             <AIMode

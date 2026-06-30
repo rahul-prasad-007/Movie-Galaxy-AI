@@ -231,17 +231,21 @@ export default function AIMode({
       </div>
       <div className="ai-v2-veil" aria-hidden />
 
-      <div className="ai-v2-frame">
+      <header className="ai-v2-chrome">
         <div className="ai-v2-header-toolbar">
           <div className="ai-v2-logo">
             <span className="ai-v2-logo-icon" aria-hidden />
-            MOVIE GALAXY
+            <span className="ai-v2-logo-text">Movie Galaxy</span>
           </div>
           <button type="button" className="ai-v2-back-btn" onClick={onBack}>
-            ← Back to Home
+            <span className="ai-v2-back-btn-label ai-v2-back-btn-label--short">← Back</span>
+            <span className="ai-v2-back-btn-label ai-v2-back-btn-label--long">← Back to Home</span>
           </button>
         </div>
+      </header>
 
+      <div className="ai-v2-scroll-body">
+      <div className="ai-v2-frame">
         <div className="ai-v2-page">
           <aside className="ai-v2-side ai-v2-side--left" aria-hidden>
             {sidePosters.left.map((movie, i) => (
@@ -505,6 +509,7 @@ export default function AIMode({
             </div>
           </motion.div>
         )}
+      </div>
       </div>
     </section>
   )

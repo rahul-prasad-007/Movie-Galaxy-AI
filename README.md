@@ -1,16 +1,63 @@
-# React + Vite
+# Movie Galaxy
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+React + Vite app for browsing movies (TMDB), voice search, AI recommendations (Groq), and a personalized watchlist.
 
-Currently, two official plugins are available:
+## Prerequisites
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Node.js 20+
+- [Groq API key](https://console.groq.com/) for AI Mode
 
-## React Compiler
+## Setup
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```bash
+npm install
+cp .env.example .env
+```
 
-## Expanding the ESLint configuration
+Add your Groq key to `.env`:
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+```
+VITE_GROQ_API_KEY=your_key_here
+```
+
+## Development
+
+```bash
+npm run dev
+```
+
+## Production build
+
+```bash
+npm run build
+npm run preview
+```
+
+The static output is in `dist/`.
+
+## Deploy
+
+This is a client-side SPA. Any static host works if all routes rewrite to `index.html`.
+
+### Vercel
+
+Connect the repo or run `vercel`. `vercel.json` is included for SPA routing.
+
+### Netlify
+
+Build command: `npm run build`  
+Publish directory: `dist`  
+`public/_redirects` handles SPA fallback.
+
+### Other hosts
+
+Upload the `dist/` folder and configure a single-page-app fallback to `/index.html`.
+
+## Environment variables
+
+| Variable | Required | Description |
+|----------|----------|-------------|
+| `VITE_GROQ_API_KEY` | Yes (AI Mode) | Groq API key |
+| `VITE_GROQ_MODEL` | No | Model override (default: `llama-3.3-70b-versatile`) |
+
+Never commit `.env` files.

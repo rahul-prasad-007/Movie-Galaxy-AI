@@ -195,7 +195,7 @@ export default function LandingHowItWorks({ onBrowse, onOpenFeedbacks }) {
   return (
     <section
       id="landing-how"
-      className="relative w-full scroll-mt-28 bg-transparent py-20 md:py-24"
+      className="relative w-full scroll-mt-28 bg-transparent py-14 sm:py-20 md:py-24"
       aria-labelledby="how-heading"
     >
       {!prefersReduced && (
@@ -205,7 +205,7 @@ export default function LandingHowItWorks({ onBrowse, onOpenFeedbacks }) {
         />
       )}
 
-      <div className="relative mx-auto max-w-7xl px-6 md:px-12 lg:px-20">
+      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 md:px-12 lg:px-20">
         <motion.header
           className="mx-auto max-w-4xl text-center"
           variants={headerVariants}
@@ -280,10 +280,10 @@ export default function LandingHowItWorks({ onBrowse, onOpenFeedbacks }) {
 
         {/* Extra comet between feedback corridor and popcorn CTA */}
         <div
-          className="pointer-events-none relative mt-2 min-h-[5.75rem] w-full overflow-visible md:mt-3 md:min-h-[7.25rem]"
+          className="pointer-events-none relative mt-2 min-h-[5.75rem] w-full overflow-hidden md:mt-3 md:min-h-[7.25rem]"
           aria-hidden
         >
-          <div className="absolute right-[1%] top-1/2 -translate-y-[42%] overflow-visible md:right-[4%]">
+          <div className="absolute right-[1%] top-1/2 -translate-y-[42%] overflow-hidden md:right-[4%]">
             <img
               src={cometSky}
               alt=""

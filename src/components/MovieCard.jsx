@@ -18,14 +18,13 @@ export default function MovieCard({
   onAddToWatchlist,
   onOpenTrailer,
   isMain,
-  variant = 'normal', // 'normal' | 'ai' | 'rail'
+  variant = 'normal', // 'normal' | 'ai'
   aiReason = '',
   typingReasonDelay = 0,
   enableTypingReason = false,
 }) {
   const prefersReduced = useReducedMotion()
   const isAiVariant = variant === 'ai'
-  const isRailVariant = variant === 'rail'
   const genreNames = [
     ...(movie.genre_ids || []).map((id) => genreMap.get(id)),
     ...((movie.genres || []).map((genre) => genre.name)),
@@ -61,11 +60,11 @@ export default function MovieCard({
     <motion.article
       className={`movie-card ai-card-motion ${isMain ? 'highlighted-main' : ''} ${
         isAiVariant ? 'movie-card-ai' : ''
-      } ${isRailVariant ? 'movie-card-rail' : ''}`}
-      onMouseMove={prefersReduced || isRailVariant ? undefined : handlePointerMove}
-      onMouseLeave={prefersReduced || isRailVariant ? undefined : resetTilt}
+      }`}
+      onMouseMove={prefersReduced ? undefined : handlePointerMove}
+      onMouseLeave={prefersReduced ? undefined : resetTilt}
       style={
-        prefersReduced || isRailVariant ?
+        prefersReduced ?
           undefined
         : {
             rotateX: smoothRotateX,
@@ -74,9 +73,7 @@ export default function MovieCard({
             willChange: 'transform',
           }
       }
-      whileHover={
-        prefersReduced || isRailVariant ? undefined : { scale: 1.026 }
-      }
+      whileHover={prefersReduced ? undefined : { scale: 1.026 }}
       transition={
         prefersReduced ?
           { duration: 0 }
@@ -146,7 +143,7 @@ export default function MovieCard({
         </p>
       )}
 
-      {!isAiVariant && genreNames.length > 0 && !isRailVariant && (
+      {!isAiVariant && genreNames.length > 0 && (
         <div className="genres">
           {genreNames.map((genre) => (
             <span key={genre}>{genre}</span>
@@ -158,7 +155,7 @@ export default function MovieCard({
         ➕ Add to Watchlist
       </button>
 
-      {!isAiVariant && !isRailVariant && cast?.length > 0 && (
+      {!isAiVariant && cast?.length > 0 && (
         <div className="actors">
           {cast.map((actor) => (
             <div key={`${movie.id}-${actor.id}`} className="actor-card">
@@ -175,7 +172,7 @@ export default function MovieCard({
         </div>
       )}
 
-      {!isAiVariant && !isRailVariant && providers?.length > 0 && (
+      {!isAiVariant && providers?.length > 0 && (
         <div style={{ marginTop: '20px' }}>
           <h3 style={{ color: 'var(--accent2)' }} className="font-sans">
             📺 Available On

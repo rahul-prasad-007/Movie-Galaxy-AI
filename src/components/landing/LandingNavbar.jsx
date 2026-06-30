@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion'
+import { AnimatePresence, motion } from 'framer-motion'
 import { useEffect, useState } from 'react'
 
 const LINKS = [
@@ -18,71 +18,165 @@ const HASH_TO_ACTIVE = {
   '#landing-about': 'about',
 }
 
+function NavLogo({ onNavigate }) {
+  return (
+    <a
+      href="#landing-home"
+      onClick={() => onNavigate?.('home')}
+      className="landing-nav-logo"
+    >
+      <span className="landing-nav-logo-icon" aria-hidden>
+        🎬
+      </span>
+      <span className="landing-nav-logo-text">
+        <span className="landing-nav-logo-movie">Movie</span>{' '}
+        <span className="landing-nav-logo-galaxy">Galaxy</span>
+      </span>
+    </a>
+  )
+}
+
 export default function LandingNavbar() {
   const [activeId, setActiveId] = useState('home')
+  const [menuOpen, setMenuOpen] = useState(false)
 
   useEffect(() => {
     const sync = () => {
       setActiveId(HASH_TO_ACTIVE[window.location.hash] ?? 'home')
+      setMenuOpen(false)
     }
     sync()
     window.addEventListener('hashchange', sync)
     return () => window.removeEventListener('hashchange', sync)
   }, [])
 
-  return (
-    <motion.header
-      initial={{ opacity: 0, y: -12 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-      className="sticky top-0 z-50 w-full px-6 pt-4 md:px-12 lg:px-20"
-    >
-      <nav
-        className="relative mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 rounded-full border border-white/12 bg-black/25 px-5 py-3.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.07),0_8px_40px_rgba(0,0,0,0.45)] backdrop-blur-2xl backdrop-saturate-150 sm:px-8 sm:py-4"
-        aria-label="Primary"
-      >
-        <a
-          href="#landing-home"
-          onClick={() => setActiveId('home')}
-          className="flex min-w-[11rem] items-center gap-2.5 rounded-lg outline-none ring-cyan-400/40 transition hover:opacity-95 focus-visible:ring-2 sm:min-w-[13rem]"
-        >
-          <span className="text-2xl sm:text-[1.85rem] drop-shadow-[0_0_12px_rgba(168,85,247,0.5)]" aria-hidden>
-            🎬
-          </span>
-          <span className="text-xl font-bold tracking-tight sm:text-2xl">
-            <span className="bg-gradient-to-r from-cyan-300 to-sky-400 bg-clip-text text-transparent">
-              Movie
-            </span>{' '}
-            <span className="bg-gradient-to-r from-fuchsia-400 via-purple-500 to-pink-400 bg-clip-text text-transparent drop-shadow-[0_0_18px_rgba(192,132,252,0.45)]">
-              Galaxy
-            </span>
-          </span>
-        </a>
+  useEffect(() => {
+    if (!menuOpen) return undefined
+    const onKey = (event) => {
+      if (event.key === 'Escape') setMenuOpen(false)
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [menuOpen])
 
-        <ul className="order-last flex max-w-full flex-1 basis-full flex-wrap items-center justify-center gap-x-0.5 gap-y-2 py-1 lg:order-none lg:basis-auto lg:flex-nowrap lg:gap-1 lg:py-0">
-          {LINKS.map(([label, id]) => {
-            const active = id === activeId
-            return (
-              <li key={id}>
-                <a
-                  href={`#landing-${id}`}
-                  onClick={() => setActiveId(id)}
-                  className={`relative rounded-full px-3.5 py-2 text-base transition-colors md:px-4 md:text-[1.05rem] ${
-                    active ?
-                      'font-semibold text-white'
-                    : 'font-medium text-zinc-300/90 hover:text-white'
-                  }`}
-                >
-                  {label}
-                  {active ?
-                    <span className="absolute bottom-1 left-1/2 h-0.5 w-[60%] -translate-x-1/2 rounded-full bg-gradient-to-r from-fuchsia-500 to-cyan-400 opacity-95 shadow-[0_0_14px_rgba(168,85,247,0.65)]" />
-                  : null}
-                </a>
-              </li>
-            )
-          })}
-        </ul>
-      </nav>
-    </motion.header>
+  useEffect(() => {
+    if (!menuOpen) return undefined
+    const prev = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    return () => {
+      document.body.style.overflow = prev
+    }
+  }, [menuOpen])
+
+  function navigate(id) {
+    setActiveId(id)
+    setMenuOpen(false)
+  }
+
+  return (
+    <>
+      <motion.header
+        initial={{ opacity: 0, y: -12 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+        className="landing-header"
+      >
+        <div className="landing-header-inner">
+          <nav className="landing-nav-bar" aria-label="Primary">
+            <NavLogo onNavigate={navigate} />
+
+            <ul className="landing-nav-desktop">
+              {LINKS.map(([label, id]) => {
+                const active = id === activeId
+                return (
+                  <li key={id}>
+                    <a
+                      href={`#landing-${id}`}
+                      onClick={() => navigate(id)}
+                      className={`landing-nav-desktop-link${active ? ' landing-nav-desktop-link--active' : ''}`}
+                      aria-current={active ? 'page' : undefined}
+                    >
+                      {label}
+                    </a>
+                  </li>
+                )
+              })}
+            </ul>
+
+            <button
+              type="button"
+              className="landing-nav-toggle"
+              onClick={() => setMenuOpen((open) => !open)}
+              aria-expanded={menuOpen}
+              aria-controls="landing-nav-menu"
+              aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+            >
+              <svg
+                className="h-5 w-5"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                aria-hidden
+              >
+                {menuOpen ?
+                  <path d="M6 6l12 12M18 6L6 18" />
+                : <>
+                    <path d="M4 7h16M4 12h16M4 17h16" />
+                  </>
+                }
+              </svg>
+            </button>
+          </nav>
+        </div>
+      </motion.header>
+
+      <AnimatePresence>
+        {menuOpen ?
+          <>
+            <motion.button
+              type="button"
+              key="landing-nav-backdrop"
+              className="landing-nav-backdrop"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.22 }}
+              aria-label="Close menu"
+              onClick={() => setMenuOpen(false)}
+            />
+            <motion.nav
+              id="landing-nav-menu"
+              key="landing-nav-menu"
+              className="landing-nav-drawer"
+              initial={{ opacity: 0, y: -10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -10 }}
+              transition={{ duration: 0.26, ease: [0.22, 1, 0.36, 1] }}
+              aria-label="Mobile navigation"
+            >
+              <ul className="landing-nav-drawer-list">
+                {LINKS.map(([label, id]) => {
+                  const active = id === activeId
+                  return (
+                    <li key={id}>
+                      <a
+                        href={`#landing-${id}`}
+                        onClick={() => navigate(id)}
+                        className={`landing-nav-drawer-link${active ? ' landing-nav-drawer-link--active' : ''}`}
+                        aria-current={active ? 'page' : undefined}
+                      >
+                        {label}
+                      </a>
+                    </li>
+                  )
+                })}
+              </ul>
+            </motion.nav>
+          </>
+        : null}
+      </AnimatePresence>
+    </>
   )
 }

@@ -30,7 +30,7 @@ export default function LandingFeedbacksPage({ onBack, onBrowse }) {
   const items = useMemo(() => getMergedFeedbacks(), [])
 
   return (
-    <div className="landing-root min-h-screen bg-[#030308] font-sans text-white antialiased">
+    <div className="landing-root min-h-screen overflow-x-clip bg-[#030308] font-sans text-white antialiased">
       <div className="pointer-events-none fixed inset-0 z-0 opacity-40">
         <div
           className="absolute inset-0"
@@ -42,7 +42,7 @@ export default function LandingFeedbacksPage({ onBack, onBrowse }) {
         />
       </div>
 
-      <div className="relative z-10 mx-auto flex min-h-screen max-w-3xl flex-col px-5 pb-16 pt-8 md:px-10 md:pt-12 lg:max-w-4xl">
+      <div className="relative z-10 mx-auto flex min-h-screen max-w-3xl flex-col px-4 pb-16 pt-6 sm:px-5 sm:pt-8 md:px-10 md:pt-12 lg:max-w-4xl">
         <header className="mb-10 flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
           <button
             type="button"

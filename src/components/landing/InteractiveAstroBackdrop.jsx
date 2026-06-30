@@ -53,7 +53,7 @@ export default function InteractiveAstroBackdrop({ children }) {
   const stars = useMemo(() => Array.from({ length: 305 }, (_, i) => starLayout(i)), [])
 
   return (
-    <div className="relative isolate min-h-[1px] w-full overflow-hidden">
+    <div className="relative isolate min-h-[1px] w-full overflow-x-clip">
       <div
         className="pointer-events-none absolute inset-0 -z-[1] min-h-full bg-[#030308]"
         aria-hidden
@@ -77,7 +77,7 @@ export default function InteractiveAstroBackdrop({ children }) {
         {COMETS.map((c) => (
           <div
             key={c.id}
-            className="pointer-events-none absolute right-0 overflow-visible"
+            className="pointer-events-none absolute right-0 overflow-hidden"
             style={{ top: c.top }}
           >
             <img
