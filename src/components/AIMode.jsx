@@ -125,6 +125,7 @@ export default function AIMode({
   const [sidePosters, setSidePosters] = useState({ left: [], right: [] })
   const [watchlistPosters, setWatchlistPosters] = useState({})
   const textareaRef = useRef(null)
+  const resultsRef = useRef(null)
   const hasResults = aiResults.length > 0
   const prefersReduced = useReducedMotion()
 
@@ -139,6 +140,19 @@ export default function AIMode({
   useEffect(() => {
     resizePromptField()
   }, [prompt])
+
+  useEffect(() => {
+    const defaultMood = MOODS.find((m) => m.key === 'thriller') || MOODS[0]
+    setPrompt(defaultMood.prompt)
+  }, [])
+
+  useEffect(() => {
+    if (!hasResults || loading) return
+    const frame = requestAnimationFrame(() => {
+      resultsRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    })
+    return () => cancelAnimationFrame(frame)
+  }, [hasResults, loading, aiResults.length])
 
   useEffect(() => {
     let cancelled = false
@@ -209,6 +223,43 @@ export default function AIMode({
   function handleTryAnotherClick() {
     onTryAnother()
   }
+
+  const resultsPanel =
+    !loading && hasResults ?
+      <motion.div
+        ref={resultsRef}
+        className="ai-v2-results-wide ai-v2-results-wide--inline"
+        initial={{ opacity: 0, y: 16 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+      >
+        <div className="ai-v2-results-panel">
+          <div className="ai-v2-results-head">
+            <h3 className="ai-v2-results-title">Your AI Picks</h3>
+            <div className="ai-v2-results-actions">
+              <button
+                type="button"
+                className="ai-v2-link-btn"
+                onClick={() => textareaRef.current?.focus()}
+              >
+                Refine
+              </button>
+              <button type="button" className="ai-v2-link-btn" onClick={handleTryAnotherClick}>
+                Try another
+              </button>
+            </div>
+          </div>
+          <MovieGrid
+            animated
+            slideUpAi
+            items={aiResults}
+            genreMap={genreMap}
+            onAddToWatchlist={onAddToWatchlist}
+            onOpenTrailer={onOpenTrailer}
+          />
+        </div>
+      </motion.div>
+    : null
 
   const leftTilts = [
     'ai-v2-side-poster--tilt-l1',
@@ -398,6 +449,8 @@ export default function AIMode({
               <p className="error-message ai-v2-error" role="alert">{error}</p>
             : null}
 
+            {resultsPanel}
+
             <div className="ai-v2-watchlist-shell">
             <section className="ai-v2-watchlist" aria-labelledby="ai-watchlist-heading">
               <div className="ai-v2-watchlist-head">
@@ -474,41 +527,6 @@ export default function AIMode({
             ))}
           </aside>
         </div>
-
-        {!loading && hasResults && (
-          <motion.div
-            className="ai-v2-results-wide"
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-          >
-            <div className="ai-v2-results-panel">
-              <div className="ai-v2-results-head">
-                <h3 className="ai-v2-results-title">Your AI Picks</h3>
-                <div className="ai-v2-results-actions">
-                  <button
-                    type="button"
-                    className="ai-v2-link-btn"
-                    onClick={() => textareaRef.current?.focus()}
-                  >
-                    Refine
-                  </button>
-                  <button type="button" className="ai-v2-link-btn" onClick={handleTryAnotherClick}>
-                    Try another
-                  </button>
-                </div>
-              </div>
-              <MovieGrid
-                animated
-                slideUpAi
-                items={aiResults}
-                genreMap={genreMap}
-                onAddToWatchlist={onAddToWatchlist}
-                onOpenTrailer={onOpenTrailer}
-              />
-            </div>
-          </motion.div>
-        )}
       </div>
       </div>
     </section>
