@@ -58,6 +58,6 @@ Upload the `dist/` folder and configure a single-page-app fallback to `/index.ht
 | Variable | Required | Description |
 |----------|----------|-------------|
 | `VITE_GROQ_API_KEY` | Yes (AI Mode) | Groq API key |
-| `VITE_GROQ_MODEL` | No | Model override (default: `llama-3.3-70b-versatile`) |
+| `VITE_GROQ_MODEL` | No | Model override (default: `openai/gpt-oss-120b`) |
 
 Never commit `.env` files.

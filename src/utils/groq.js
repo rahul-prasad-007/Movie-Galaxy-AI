@@ -1,6 +1,6 @@
 const GROQ_URL = 'https://api.groq.com/openai/v1/chat/completions'
-// Default: current 70B replacement (llama3-70b-8192 was decommissioned by Groq)
-const MODEL = import.meta.env.VITE_GROQ_MODEL || 'llama-3.3-70b-versatile'
+// Groq retired llama-3.3-70b-versatile (Aug 2026); see https://console.groq.com/docs/deprecations
+const MODEL = import.meta.env.VITE_GROQ_MODEL || 'openai/gpt-oss-120b'
 
 function extractJson(text) {
   let cleaned = text.trim()
