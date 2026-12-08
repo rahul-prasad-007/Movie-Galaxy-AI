@@ -1,7 +1,7 @@
 import { useState } from 'react'
-import PremiumLanding from './components/landing/PremiumLanding'
-import HomePage from './pages/HomePage'
-import LandingFeedbacksPage from './pages/LandingFeedbacksPage'
+import PremiumLanding from '../components/landing/PremiumLanding'
+import HomePage from '../pages/HomePage'
+import LandingFeedbacksPage from '../pages/LandingFeedbacksPage'
 
 export default function App() {
   const [phase, setPhase] = useState('landing')

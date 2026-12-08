@@ -1,5 +1,6 @@
-import TypingReason from './TypingReason'
 import { motion, useMotionValue, useReducedMotion, useSpring } from 'framer-motion'
+import { tmdbPosterUrl } from '../../lib/tmdb'
+import TypingReason from './TypingReason'
 
 const iconMap = {
   Netflix: '🍿',
@@ -34,10 +35,7 @@ export default function MovieCard({
     typeof movie.vote_average === 'number' ?
       movie.vote_average.toFixed(1)
     : movie.vote_average || 'N/A'
-  const posterSrc =
-    movie.poster_path ?
-      `https://image.tmdb.org/t/p/w500${movie.poster_path}`
-    : ''
+  const posterSrc = tmdbPosterUrl(movie.poster_path, 'w500') || ''
   const rotateX = useMotionValue(0)
   const rotateY = useMotionValue(0)
   const smoothRotateX = useSpring(rotateX, { stiffness: 170, damping: 22, mass: 0.5 })

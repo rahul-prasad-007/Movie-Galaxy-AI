@@ -1,5 +1,5 @@
-import { displayWatchlistTitle } from '../utils/personalization'
-import PopcornCtaArt from './PopcornCtaArt'
+import { displayWatchlistTitle } from '../../lib/personalization'
+import PopcornCtaArt from '../shared/PopcornCtaArt'
 
 export default function Watchlist({ watchlist, onClear, onExploreMovies }) {
   const isEmpty = watchlist.length === 0

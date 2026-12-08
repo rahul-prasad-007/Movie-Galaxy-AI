@@ -1,7 +1,7 @@
 import { motion } from 'framer-motion'
 import { useMemo } from 'react'
 import useLenisScroll from '../hooks/useLenisScroll'
-import { getMergedFeedbacks } from '../utils/feedbacksStore'
+import { getMergedFeedbacks } from '../lib/feedbacksStore'
 
 function StarRow({ n }) {
   return (

@@ -1,13 +1,19 @@
 import { motion, useReducedMotion } from 'framer-motion'
 import { useEffect, useRef, useState } from 'react'
-import useNativePanelScroll from '../hooks/useNativePanelScroll'
-import MovieGrid from './MovieGrid'
-import popcornCta from '../assets/popcornCta.png'
-import { fetchDiscoverPopular, fetchMovieDetails, fetchTopRated, fetchTrending } from '../utils/tmdb'
+import useNativePanelScroll from '../../hooks/useNativePanelScroll'
+import MovieGrid from '../movies/MovieGrid'
+import popcornCta from '../../assets/popcornCta.png'
+import {
+  fetchDiscoverPopular,
+  fetchMovieDetails,
+  fetchTopRated,
+  fetchTrending,
+  tmdbPosterUrl,
+} from '../../lib/tmdb'
 import './AIMode.css'
 
-const POSTER = (path) => `https://image.tmdb.org/t/p/w342${path}`
-const POSTER_SIDE = (path) => `https://image.tmdb.org/t/p/w500${path}`
+const POSTER = (path) => tmdbPosterUrl(path, 'w342')
+const POSTER_SIDE = (path) => tmdbPosterUrl(path, 'w500')
 
 const MOODS = [
   {

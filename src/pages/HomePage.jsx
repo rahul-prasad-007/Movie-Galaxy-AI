@@ -1,15 +1,15 @@
 import { AnimatePresence, motion } from 'framer-motion'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import GalaxyBackground from '../components/GalaxyBackground'
-import AIMode from '../components/AIMode'
-import MotionSection from '../components/MotionSection'
-import MovieGrid from '../components/MovieGrid'
-import Navbar from '../components/Navbar'
-import SearchBar from '../components/SearchBar'
-import TrailerModal from '../components/TrailerModal'
-import Watchlist from '../components/Watchlist'
-import { enrichRecommendationItems } from '../utils/enrichAiMovies'
-import { fetchGroqMovieRecommendations } from '../utils/groq'
+import AIMode from '../components/ai/AIMode'
+import Navbar from '../components/browse/Navbar'
+import SearchBar from '../components/browse/SearchBar'
+import Watchlist from '../components/browse/Watchlist'
+import MovieGrid from '../components/movies/MovieGrid'
+import TrailerModal from '../components/movies/TrailerModal'
+import GalaxyBackground from '../components/shared/GalaxyBackground'
+import MotionSection from '../components/shared/MotionSection'
+import { enrichRecommendationItems } from '../lib/enrichAiMovies'
+import { fetchGroqMovieRecommendations } from '../lib/groq'
 import useDebounce from '../hooks/useDebounce'
 import useLenisScroll from '../hooks/useLenisScroll'
 import useVoiceSearchRecognition from '../hooks/useVoiceSearchRecognition'
@@ -25,7 +25,7 @@ import {
   fetchTrailer,
   fetchTrending,
   searchMovies,
-} from '../utils/tmdb'
+} from '../lib/tmdb'
 
 const appendedMovieIds = new Set()
 const BROWSE_BATCH_SIZE = 12

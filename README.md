@@ -2,6 +2,8 @@
 
 React + Vite app for browsing movies (TMDB), voice search, AI recommendations (Groq), and a personalized watchlist.
 
+See [docs/PROJECT_STRUCTURE.md](docs/PROJECT_STRUCTURE.md) for how the `src/` folder is organized.
+
 ## Prerequisites
 
 - Node.js 20+

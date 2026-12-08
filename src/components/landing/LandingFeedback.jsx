@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion'
 import { useState } from 'react'
-import { saveUserFeedback } from '../../utils/feedbacksStore'
+import { saveUserFeedback } from '../../lib/feedbacksStore'
 
 const CARD =
   'relative rounded-3xl bg-gradient-to-tr from-fuchsia-500/90 via-violet-600 to-cyan-400 p-[1.5px] shadow-[0_0_32px_rgba(168,85,247,0.2)]'

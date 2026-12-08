@@ -1,5 +1,12 @@
 const API_KEY = '76a6aafa14d427cb60aea6edb019f420'
 const BASE_URL = 'https://api.themoviedb.org/3'
+const TMDB_IMAGE_BASE = 'https://image.tmdb.org/t/p'
+
+/** @param {string} posterPath TMDB poster path (e.g. /abc.jpg) */
+export function tmdbPosterUrl(posterPath, size = 'w500') {
+  if (!posterPath) return null
+  return `${TMDB_IMAGE_BASE}/${size}${posterPath}`
+}
 
 export async function fetchJson(path, params = {}) {
   const search = new URLSearchParams({ api_key: API_KEY, ...params })

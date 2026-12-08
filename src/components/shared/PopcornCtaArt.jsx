@@ -1,5 +1,5 @@
 import { motion, useReducedMotion } from 'framer-motion'
-import popcornCta from '../assets/popcornCta.png'
+import popcornCta from '../../assets/popcornCta.png'
 
 export default function PopcornCtaArt({ className = '', size = 'compact' }) {
   const prefersReduced = useReducedMotion()

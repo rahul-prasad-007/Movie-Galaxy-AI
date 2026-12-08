@@ -1,9 +1,5 @@
 import { motion } from 'framer-motion'
-
-function suggestionPosterUrl(posterPath) {
-  if (!posterPath) return null
-  return `https://image.tmdb.org/t/p/w92${posterPath}`
-}
+import { tmdbPosterUrl } from '../../lib/tmdb'
 
 function VoiceBars() {
   return (
@@ -133,7 +129,7 @@ export default function SearchBar({
             aria-label="Movie suggestions"
           >
             {suggestions.map((movie, index) => {
-              const posterSrc = suggestionPosterUrl(movie.poster_path)
+              const posterSrc = tmdbPosterUrl(movie.poster_path, 'w92')
               const year = movie.release_date?.split('-')[0] || 'N/A'
 
               return (
