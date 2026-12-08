@@ -38,102 +38,112 @@ export default function SearchBar({
         Find titles by name, genre, or release year in seconds.
       </p>
 
-      <div className="browse-search-shell browse-search-shell--live">
-        <div className="browse-search-row">
-          <div className="browse-search-input-wrap">
-            <span className="browse-search-icon" aria-hidden>
-              🔍
-            </span>
-            <input
-              className="browse-search-input"
-              value={movieInput}
-              placeholder="Search movies, actors, directors..."
-              onChange={(e) => setMovieInput(e.target.value)}
-              onKeyDown={(event) => {
-                if (event.key === 'Enter') {
-                  event.preventDefault()
-                  onSearch()
-                  return
-                }
-                onNavigateSuggestions(event)
-              }}
-              autoComplete="off"
-              aria-label="Search movies"
-            />
+      <div className="browse-search-shell-wrap">
+        <div className="browse-search-shell browse-search-shell--live">
+          <div className="browse-search-row">
+            <div className="browse-search-input-wrap">
+              <span className="browse-search-icon" aria-hidden>
+                🔍
+              </span>
+              <input
+                className="browse-search-input"
+                value={movieInput}
+                placeholder="Search movies, actors, directors..."
+                onChange={(e) => setMovieInput(e.target.value)}
+                onKeyDown={(event) => {
+                  if (event.key === 'Enter') {
+                    event.preventDefault()
+                    onSearch()
+                    return
+                  }
+                  onNavigateSuggestions(event)
+                }}
+                autoComplete="off"
+                aria-label="Search movies"
+                aria-expanded={suggestions.length > 0}
+                aria-controls={suggestions.length > 0 ? 'suggestions' : undefined}
+              />
 
-            {voicePanelVisible ?
-              <div
-                className={`voice-live-hud glass-panel-inner ${voiceListening ? 'voice-live-hud--active' : ''}`}
-              >
-                {voiceListening ?
-                  <div className="voice-live-meta">
-                    <span className="voice-live-indicator" aria-hidden />
-                    <span className="voice-live-label mono-hint">Listening</span>
-                  </div>
-                : null}
-                <VoiceBars />
-                <p className="voice-live-caption" aria-live="polite" role="status">
-                  {voiceLiveLine ?
-                    <span>{voiceLiveLine}</span>
-                  : voiceListening ?
-                    <span className="voice-live-placeholder">Speak a movie title…</span>
+              {voicePanelVisible ?
+                <div
+                  className={`voice-live-hud glass-panel-inner ${voiceListening ? 'voice-live-hud--active' : ''}`}
+                >
+                  {voiceListening ?
+                    <div className="voice-live-meta">
+                      <span className="voice-live-indicator" aria-hidden />
+                      <span className="voice-live-label mono-hint">Listening</span>
+                    </div>
                   : null}
-                </p>
-              </div>
-            : null}
+                  <VoiceBars />
+                  <p className="voice-live-caption" aria-live="polite" role="status">
+                    {voiceLiveLine ?
+                      <span>{voiceLiveLine}</span>
+                    : voiceListening ?
+                      <span className="voice-live-placeholder">Speak a movie title…</span>
+                    : null}
+                  </p>
+                </div>
+              : null}
+            </div>
 
-            {suggestions.length > 0 && (
-              <div id="suggestions" className="browse-suggestions">
-                {suggestions.map((movie, index) => (
-                  <div
-                    key={movie.id}
-                    role="button"
-                    tabIndex={0}
-                    onClick={() => onSuggestionClick(movie)}
-                    onKeyDown={(event) => {
-                      if (event.key === 'Enter') onSuggestionClick(movie)
-                    }}
-                    className={currentSuggestion === index ? 'highlighted' : ''}
-                  >
-                    {movie.title} ({movie.release_date?.split('-')[0] || 'N/A'})
-                  </div>
-                ))}
-              </div>
-            )}
+            <select
+              className="browse-filter-select"
+              value={genre}
+              onChange={(e) => onGenreChange(e.target.value)}
+              aria-label="Filter by genre"
+            >
+              <option value="">🍿 All Genres</option>
+              {genres.map((item) => (
+                <option key={item.id} value={item.id}>
+                  {item.name}
+                </option>
+              ))}
+            </select>
+
+            <select
+              className="browse-filter-select"
+              value={year}
+              onChange={(e) => onYearChange(e.target.value)}
+              aria-label="Filter by year"
+            >
+              <option value="">📅 All Years</option>
+              {years.map((item) => (
+                <option key={item} value={item}>
+                  {item}
+                </option>
+              ))}
+            </select>
+
+            <button type="button" className="browse-search-submit" onClick={onSearch}>
+              🔍 Search
+            </button>
           </div>
-
-          <select
-            className="browse-filter-select"
-            value={genre}
-            onChange={(e) => onGenreChange(e.target.value)}
-            aria-label="Filter by genre"
-          >
-            <option value="">🍿 All Genres</option>
-            {genres.map((item) => (
-              <option key={item.id} value={item.id}>
-                {item.name}
-              </option>
-            ))}
-          </select>
-
-          <select
-            className="browse-filter-select"
-            value={year}
-            onChange={(e) => onYearChange(e.target.value)}
-            aria-label="Filter by year"
-          >
-            <option value="">📅 All Years</option>
-            {years.map((item) => (
-              <option key={item} value={item}>
-                {item}
-              </option>
-            ))}
-          </select>
-
-          <button type="button" className="browse-search-submit" onClick={onSearch}>
-            🔍 Search
-          </button>
         </div>
+
+        {suggestions.length > 0 && (
+          <div
+            id="suggestions"
+            className="browse-suggestions browse-suggestions--dropdown"
+            role="listbox"
+            aria-label="Movie suggestions"
+          >
+            {suggestions.map((movie, index) => (
+              <div
+                key={movie.id}
+                role="option"
+                aria-selected={currentSuggestion === index}
+                tabIndex={0}
+                onClick={() => onSuggestionClick(movie)}
+                onKeyDown={(event) => {
+                  if (event.key === 'Enter') onSuggestionClick(movie)
+                }}
+                className={currentSuggestion === index ? 'highlighted' : ''}
+              >
+                {movie.title} ({movie.release_date?.split('-')[0] || 'N/A'})
+              </div>
+            ))}
+          </div>
+        )}
       </div>
 
       <div className="browse-quick-actions">

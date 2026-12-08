@@ -617,6 +617,11 @@ body.light-mode .galaxy-bg {
   color: rgba(186, 196, 230, 0.78);
 }
 
+.browse-search-shell-wrap {
+  position: relative;
+  z-index: 45;
+}
+
 .browse-search-shell {
   position: relative;
   padding: 2px;
@@ -1018,6 +1023,17 @@ body.light-mode .galaxy-bg {
   left: 0;
   width: 100%;
   margin-top: 6px;
+}
+
+#suggestions.browse-suggestions.browse-suggestions--dropdown {
+  position: relative;
+  top: auto;
+  left: auto;
+  right: auto;
+  width: 100%;
+  margin-top: 10px;
+  z-index: 50;
+  text-align: left;
 }
 
 .mode-panel--ai {
