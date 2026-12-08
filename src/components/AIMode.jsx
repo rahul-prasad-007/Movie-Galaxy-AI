@@ -1,6 +1,6 @@
 import { motion, useReducedMotion } from 'framer-motion'
 import { useEffect, useRef, useState } from 'react'
-import useLenisScroll from '../hooks/useLenisScroll'
+import useNativePanelScroll from '../hooks/useNativePanelScroll'
 import MovieGrid from './MovieGrid'
 import popcornCta from '../assets/popcornCta.png'
 import { fetchDiscoverPopular, fetchMovieDetails, fetchTopRated, fetchTrending } from '../utils/tmdb'
@@ -128,15 +128,9 @@ export default function AIMode({
   const textareaRef = useRef(null)
   const resultsRef = useRef(null)
   const [screenEl, setScreenEl] = useState(null)
-  const [scrollWrapper, setScrollWrapper] = useState(null)
-  const [scrollContent, setScrollContent] = useState(null)
+  const [scrollEl, setScrollEl] = useState(null)
   const hasResults = aiResults.length > 0
-  const { scrollTo } = useLenisScroll({
-    wrapper: scrollWrapper,
-    content: scrollContent,
-    eventsTarget: screenEl,
-    enabled: Boolean(scrollWrapper && scrollContent && screenEl),
-  })
+  useNativePanelScroll(screenEl, scrollEl)
   const prefersReduced = useReducedMotion()
 
   function resizePromptField() {
@@ -157,12 +151,17 @@ export default function AIMode({
   }, [])
 
   useEffect(() => {
-    if (!hasResults || loading || !resultsRef.current) return undefined
+    if (!hasResults || loading || !resultsRef.current || !scrollEl) return undefined
     const frame = requestAnimationFrame(() => {
-      scrollTo(resultsRef.current, { offset: -88 })
+      const top =
+        resultsRef.current.getBoundingClientRect().top -
+        scrollEl.getBoundingClientRect().top +
+        scrollEl.scrollTop -
+        16
+      scrollEl.scrollTo({ top: Math.max(0, top), behavior: 'smooth' })
     })
     return () => cancelAnimationFrame(frame)
-  }, [hasResults, loading, aiResults.length, scrollTo])
+  }, [hasResults, loading, aiResults.length, scrollEl])
 
   useEffect(() => {
     let cancelled = false
@@ -305,8 +304,12 @@ export default function AIMode({
         </div>
       </header>
 
-      <div className="ai-v2-scroll-body" ref={setScrollWrapper}>
-      <div className="ai-v2-scroll-content" ref={setScrollContent}>
+      <div
+        className="ai-v2-scroll-body"
+        ref={setScrollEl}
+        tabIndex={-1}
+        aria-label="AI recommendations"
+      >
       <div className="ai-v2-frame">
         <div className="ai-v2-page">
           <aside className="ai-v2-side ai-v2-side--left" aria-hidden>
@@ -538,7 +541,6 @@ export default function AIMode({
             ))}
           </aside>
         </div>
-      </div>
       </div>
       </div>
     </section>

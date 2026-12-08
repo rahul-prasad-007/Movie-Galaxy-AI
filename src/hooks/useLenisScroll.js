@@ -1,20 +1,22 @@
 import Lenis from 'lenis'
 import { useCallback, useEffect, useRef } from 'react'
 
+function isEditableTarget(target) {
+  if (!(target instanceof HTMLElement)) return false
+  const tag = target.tagName
+  return (
+    tag === 'INPUT' ||
+    tag === 'TEXTAREA' ||
+    tag === 'SELECT' ||
+    target.isContentEditable
+  )
+}
+
 /**
- * Smooth scroll via Lenis (mouse wheel + programmatic).
- * @param {Object} options
- * @param {HTMLElement | null} [options.wrapper] — scroll viewport (AI inner panel)
- * @param {HTMLElement | null} [options.content] — tall scrollable content inside wrapper
- * @param {HTMLElement | null} [options.eventsTarget] — element that receives wheel events
- * @param {boolean} [options.enabled=true]
+ * Smooth scroll via Lenis for full-page views (landing, browse, feedbacks).
+ * Nested panels (AI mode) use {@link useNativePanelScroll} instead.
  */
-export default function useLenisScroll({
-  wrapper = null,
-  content = null,
-  eventsTarget = null,
-  enabled = true,
-} = {}) {
+export default function useLenisScroll({ enabled = true } = {}) {
   const lenisRef = useRef(null)
 
   useEffect(() => {
@@ -23,23 +25,14 @@ export default function useLenisScroll({
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     if (reduced) return undefined
 
-    const lenisOptions = {
+    const lenis = new Lenis({
       duration: 1.12,
       easing: (t) => Math.min(1, 1.001 - 2 ** (-10 * t)),
       smoothWheel: true,
       touchMultiplier: 1.85,
       wheelMultiplier: 1,
-    }
+    })
 
-    if (wrapper && content) {
-      lenisOptions.wrapper = wrapper
-      lenisOptions.content = content
-      if (eventsTarget) {
-        lenisOptions.eventsTarget = eventsTarget
-      }
-    }
-
-    const lenis = new Lenis(lenisOptions)
     lenisRef.current = lenis
 
     let rafId = 0
@@ -49,12 +42,54 @@ export default function useLenisScroll({
     }
     rafId = requestAnimationFrame(raf)
 
+    function onKeyDown(event) {
+      if (isEditableTarget(event.target)) return
+
+      const line = 64
+      const page = Math.max(window.innerHeight * 0.88, line * 4)
+      let delta = 0
+
+      switch (event.key) {
+        case 'ArrowDown':
+          delta = line
+          break
+        case 'ArrowUp':
+          delta = -line
+          break
+        case 'PageDown':
+          delta = page
+          break
+        case 'PageUp':
+          delta = -page
+          break
+        case ' ':
+          delta = event.shiftKey ? -page : page
+          break
+        case 'Home':
+          lenis.scrollTo(0)
+          event.preventDefault()
+          return
+        case 'End':
+          lenis.scrollTo(lenis.limit)
+          event.preventDefault()
+          return
+        default:
+          return
+      }
+
+      lenis.scrollTo(lenis.scroll + delta)
+      event.preventDefault()
+    }
+
+    window.addEventListener('keydown', onKeyDown)
+
     return () => {
+      window.removeEventListener('keydown', onKeyDown)
       cancelAnimationFrame(rafId)
       lenis.destroy()
       lenisRef.current = null
     }
-  }, [enabled, wrapper, content, eventsTarget])
+  }, [enabled])
 
   const scrollTo = useCallback((target, options = {}) => {
     const lenis = lenisRef.current
