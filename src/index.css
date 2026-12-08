@@ -985,15 +985,15 @@ body.light-mode .galaxy-bg {
   transition: color 0.35s ease, text-shadow 0.35s ease;
 }
 
-.browse-search-section #suggestions.browse-suggestions div {
+.browse-search-section #suggestions.browse-suggestions .browse-suggestion-item {
   transition:
     background 0.25s ease,
     box-shadow 0.3s ease,
     transform 0.25s var(--browse-hover-ease);
 }
 
-.browse-search-section #suggestions.browse-suggestions div:hover,
-.browse-search-section #suggestions.browse-suggestions div.highlighted {
+.browse-search-section #suggestions.browse-suggestions .browse-suggestion-item:hover,
+.browse-search-section #suggestions.browse-suggestions .browse-suggestion-item.highlighted {
   background: rgba(56, 189, 248, 0.12);
   box-shadow:
     inset 3px 0 0 rgba(56, 189, 248, 0.9),
@@ -1010,7 +1010,7 @@ body.light-mode .galaxy-bg {
   .browse-search-section .browse-chip-btn:hover,
   .browse-voice-block:hover,
   .browse-voice-block:has(.browse-voice-mic:hover),
-  .browse-search-section #suggestions.browse-suggestions div:hover {
+  .browse-search-section #suggestions.browse-suggestions .browse-suggestion-item:hover {
     transform: none;
   }
 }
@@ -1034,6 +1034,82 @@ body.light-mode .galaxy-bg {
   margin-top: 10px;
   z-index: 50;
   text-align: left;
+  overflow-x: hidden;
+  overflow-y: auto;
+  border: 1px solid rgba(56, 189, 248, 0.22);
+  scrollbar-gutter: stable;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(56, 189, 248, 0.55) rgba(255, 255, 255, 0.06);
+}
+
+#suggestions.browse-suggestions.browse-suggestions--dropdown::-webkit-scrollbar {
+  width: 8px;
+  height: 0;
+}
+
+#suggestions.browse-suggestions.browse-suggestions--dropdown::-webkit-scrollbar-track {
+  margin: 6px 3px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+#suggestions.browse-suggestions.browse-suggestions--dropdown::-webkit-scrollbar-thumb {
+  border-radius: 8px;
+  border: 2px solid rgba(8, 10, 22, 0.88);
+  background: linear-gradient(
+    180deg,
+    rgba(56, 189, 248, 0.7),
+    rgba(168, 85, 247, 0.65)
+  );
+}
+
+#suggestions.browse-suggestions.browse-suggestions--dropdown::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(
+    180deg,
+    rgba(56, 189, 248, 0.95),
+    rgba(168, 85, 247, 0.88)
+  );
+}
+
+.browse-suggestion-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.browse-suggestion-poster {
+  flex-shrink: 0;
+  width: 36px;
+  height: 54px;
+  object-fit: cover;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+}
+
+.browse-suggestion-poster--placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-sans-app);
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--accent2);
+  background: rgba(16, 18, 36, 0.95);
+}
+
+.browse-suggestion-label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: left;
+}
+
+.browse-suggestion-year {
+  opacity: 0.78;
 }
 
 .mode-panel--ai {
@@ -2254,7 +2330,7 @@ ul#watchlist li {
     padding 0.2s ease;
 }
 
-#suggestions div:hover:not(.highlighted) {
+#suggestions div:hover:not(.highlighted):not(.browse-suggestion-item) {
   transform: translateX(3px);
   box-shadow: inset 3px 0 0 var(--accent2);
 }
@@ -2299,8 +2375,8 @@ body.light-mode .neon-icon {
   to { transform: rotate(360deg); }
 }
 
-#suggestions div:hover,
-#suggestions .highlighted {
+#suggestions div:hover:not(.browse-suggestion-item),
+#suggestions .highlighted:not(.browse-suggestion-item) {
   background: var(--accent1);
   color: white;
 }

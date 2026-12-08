@@ -1,5 +1,10 @@
 import { motion } from 'framer-motion'
 
+function suggestionPosterUrl(posterPath) {
+  if (!posterPath) return null
+  return `https://image.tmdb.org/t/p/w92${posterPath}`
+}
+
 function VoiceBars() {
   return (
     <div className="voice-wave-bars" aria-hidden>
@@ -127,21 +132,48 @@ export default function SearchBar({
             role="listbox"
             aria-label="Movie suggestions"
           >
-            {suggestions.map((movie, index) => (
-              <div
-                key={movie.id}
-                role="option"
-                aria-selected={currentSuggestion === index}
-                tabIndex={0}
-                onClick={() => onSuggestionClick(movie)}
-                onKeyDown={(event) => {
-                  if (event.key === 'Enter') onSuggestionClick(movie)
-                }}
-                className={currentSuggestion === index ? 'highlighted' : ''}
-              >
-                {movie.title} ({movie.release_date?.split('-')[0] || 'N/A'})
-              </div>
-            ))}
+            {suggestions.map((movie, index) => {
+              const posterSrc = suggestionPosterUrl(movie.poster_path)
+              const year = movie.release_date?.split('-')[0] || 'N/A'
+
+              return (
+                <div
+                  key={movie.id}
+                  role="option"
+                  aria-selected={currentSuggestion === index}
+                  tabIndex={0}
+                  onClick={() => onSuggestionClick(movie)}
+                  onKeyDown={(event) => {
+                    if (event.key === 'Enter') onSuggestionClick(movie)
+                  }}
+                  className={`browse-suggestion-item${
+                    currentSuggestion === index ? ' highlighted' : ''
+                  }`}
+                >
+                  {posterSrc ?
+                    <img
+                      className="browse-suggestion-poster"
+                      src={posterSrc}
+                      alt=""
+                      loading="lazy"
+                      width={36}
+                      height={54}
+                      decoding="async"
+                    />
+                  : <span
+                      className="browse-suggestion-poster browse-suggestion-poster--placeholder"
+                      aria-hidden
+                    >
+                      {movie.title?.charAt(0) || '?'}
+                    </span>
+                  }
+                  <span className="browse-suggestion-label">
+                    <span className="browse-suggestion-title">{movie.title}</span>
+                    <span className="browse-suggestion-year"> ({year})</span>
+                  </span>
+                </div>
+              )
+            })}
           </div>
         )}
       </div>
