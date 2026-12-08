@@ -43,6 +43,7 @@ export default function useLenisScroll({ enabled = true } = {}) {
     rafId = requestAnimationFrame(raf)
 
     function onKeyDown(event) {
+      if (document.querySelector('.app-shell--ai-mode')) return
       if (isEditableTarget(event.target)) return
 
       const line = 64
@@ -88,6 +89,10 @@ export default function useLenisScroll({ enabled = true } = {}) {
       cancelAnimationFrame(rafId)
       lenis.destroy()
       lenisRef.current = null
+      document.documentElement.classList.remove('lenis', 'lenis-smooth', 'lenis-scrolling')
+      document.body.classList.remove('lenis', 'lenis-smooth', 'lenis-scrolling')
+      document.documentElement.style.removeProperty('overflow')
+      document.body.style.removeProperty('overflow')
     }
   }, [enabled])
 

@@ -58,22 +58,7 @@ export default function HomePage({ launchWithAi = false, onBack }) {
   const [error, setError] = useState('')
   const [resultsLabel, setResultsLabel] = useState('')
   const [isAIMode, setIsAIMode] = useState(Boolean(launchWithAi))
-  const { scrollTo, lenisRef } = useLenisScroll({ enabled: true })
-
-  useEffect(() => {
-    if (!isAIMode) return undefined
-    const frame = requestAnimationFrame(() => {
-      scrollTo(0, { immediate: true })
-      lenisRef.current?.resize()
-    })
-    return () => cancelAnimationFrame(frame)
-  }, [isAIMode, scrollTo, lenisRef])
-
-  useEffect(() => {
-    if (!isAIMode) return undefined
-    const frame = requestAnimationFrame(() => lenisRef.current?.resize())
-    return () => cancelAnimationFrame(frame)
-  }, [isAIMode, aiResults.length, aiLoading, lenisRef])
+  const { scrollTo } = useLenisScroll({ enabled: !isAIMode })
   const [aiResults, setAiResults] = useState([])
   const [aiLoading, setAiLoading] = useState(false)
   const [aiError, setAiError] = useState('')
@@ -353,7 +338,9 @@ export default function HomePage({ launchWithAi = false, onBack }) {
   }
 
   return (
-    <div className={`app-shell min-h-screen${isAIMode ? ' app-shell--ai-mode' : ''}`}>
+    <div
+      className={`app-shell min-h-screen${isAIMode ? ' app-shell--ai-mode' : ' flex flex-col'}`}
+    >
       <GalaxyBackground />
       {!isAIMode ?
         <Navbar
@@ -366,7 +353,7 @@ export default function HomePage({ launchWithAi = false, onBack }) {
         />
       : null}
 
-      <AnimatePresence mode="wait">
+      <AnimatePresence mode="wait" initial={false}>
         {!isAIMode ?
           <motion.div
             key="normal-mode"
@@ -439,7 +426,7 @@ export default function HomePage({ launchWithAi = false, onBack }) {
           </motion.div>
         : <motion.div
             key="ai-mode"
-            className="mode-panel mode-panel--ai"
+            className="mode-panel mode-panel--ai flex min-h-0 w-full flex-1 flex-col"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -451,7 +438,6 @@ export default function HomePage({ launchWithAi = false, onBack }) {
               loading={aiLoading}
               error={aiError}
               watchlist={watchlist}
-              scrollTo={scrollTo}
               onBack={handleExitAIMode}
               onTryAnother={handleTryAnotherAIMood}
               onRecommend={handleAiRecommend}
