@@ -21,34 +21,15 @@
 
 .ai-v2-screen {
   position: relative;
-  display: flex;
-  flex-direction: column;
-  flex: 1;
   width: 100%;
-  min-height: 0;
+  min-height: 100dvh;
   box-sizing: border-box;
-  overflow: hidden;
+  overflow: visible;
 }
 
 .ai-v2-scroll-body {
-  flex: 1;
-  min-height: 0;
-  overflow-x: hidden;
-  overflow-y: auto;
-  overscroll-behavior: contain;
+  overflow: visible;
   padding: clamp(12px, 2vw, 20px) clamp(12px, 2vw, 24px) clamp(32px, 4vh, 48px);
-  scroll-behavior: smooth;
-  -webkit-overflow-scrolling: touch;
-}
-
-.ai-v2-scroll-body:focus {
-  outline: none;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .ai-v2-scroll-body {
-    scroll-behavior: auto;
-  }
 }
 
 /* Animated color orbs — extra shine over galaxy */
@@ -284,11 +265,10 @@
   gap: clamp(20px, 3vh, 28px);
 }
 
-/* Constant top chrome — stays above scrollable AI content */
+/* Constant top chrome — sticks while the page scrolls (same pattern as landing) */
 .ai-v2-chrome {
-  position: relative;
-  top: auto;
-  flex-shrink: 0;
+  position: sticky;
+  top: 0;
   z-index: 120;
   padding: max(8px, env(safe-area-inset-top, 0px))
     max(12px, env(safe-area-inset-right, 0px)) 10px

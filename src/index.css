@@ -72,12 +72,11 @@ body.light-mode {
 }
 
 .app-shell--ai-mode {
-  display: flex;
-  flex-direction: column;
+  display: block;
   min-height: 100vh;
   min-height: 100dvh;
   padding-top: 0;
-  overflow: hidden;
+  overflow: visible;
 }
 
 .app-shell--ai-mode .galaxy-bg {
@@ -1013,10 +1012,8 @@ body.light-mode .galaxy-bg {
 }
 
 .mode-panel--ai {
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-  min-height: 0;
+  display: block;
+  width: 100%;
   padding-top: 0;
   transform: none;
 }

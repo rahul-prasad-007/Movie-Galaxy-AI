@@ -1,6 +1,5 @@
 import { motion, useReducedMotion } from 'framer-motion'
 import { useEffect, useRef, useState } from 'react'
-import useNativePanelScroll from '../hooks/useNativePanelScroll'
 import MovieGrid from './MovieGrid'
 import popcornCta from '../assets/popcornCta.png'
 import { fetchDiscoverPopular, fetchMovieDetails, fetchTopRated, fetchTrending } from '../utils/tmdb'
@@ -120,6 +119,7 @@ export default function AIMode({
   onAddToWatchlist,
   onOpenTrailer,
   watchlist = [],
+  scrollTo,
 }) {
   const [selectedMood, setSelectedMood] = useState('thriller')
   const [prompt, setPrompt] = useState('')
@@ -127,10 +127,7 @@ export default function AIMode({
   const [watchlistPosters, setWatchlistPosters] = useState({})
   const textareaRef = useRef(null)
   const resultsRef = useRef(null)
-  const [screenEl, setScreenEl] = useState(null)
-  const [scrollEl, setScrollEl] = useState(null)
   const hasResults = aiResults.length > 0
-  useNativePanelScroll(screenEl, scrollEl)
   const prefersReduced = useReducedMotion()
 
   function resizePromptField() {
@@ -151,17 +148,12 @@ export default function AIMode({
   }, [])
 
   useEffect(() => {
-    if (!hasResults || loading || !resultsRef.current || !scrollEl) return undefined
+    if (!hasResults || loading || !resultsRef.current || !scrollTo) return undefined
     const frame = requestAnimationFrame(() => {
-      const top =
-        resultsRef.current.getBoundingClientRect().top -
-        scrollEl.getBoundingClientRect().top +
-        scrollEl.scrollTop -
-        16
-      scrollEl.scrollTo({ top: Math.max(0, top), behavior: 'smooth' })
+      scrollTo(resultsRef.current, { offset: -88 })
     })
     return () => cancelAnimationFrame(frame)
-  }, [hasResults, loading, aiResults.length, scrollEl])
+  }, [hasResults, loading, aiResults.length, scrollTo])
 
   useEffect(() => {
     let cancelled = false
@@ -282,7 +274,7 @@ export default function AIMode({
   ]
 
   return (
-    <section className="ai-v2-screen" ref={setScreenEl}>
+    <section className="ai-v2-screen">
       <div className="ai-v2-ambient" aria-hidden>
         <div className="ai-v2-ambient__orb ai-v2-ambient__orb--violet" />
         <div className="ai-v2-ambient__orb ai-v2-ambient__orb--cyan" />
@@ -304,12 +296,7 @@ export default function AIMode({
         </div>
       </header>
 
-      <div
-        className="ai-v2-scroll-body"
-        ref={setScrollEl}
-        tabIndex={-1}
-        aria-label="AI recommendations"
-      >
+      <div className="ai-v2-scroll-body">
       <div className="ai-v2-frame">
         <div className="ai-v2-page">
           <aside className="ai-v2-side ai-v2-side--left" aria-hidden>

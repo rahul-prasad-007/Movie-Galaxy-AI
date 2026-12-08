@@ -58,7 +58,22 @@ export default function HomePage({ launchWithAi = false, onBack }) {
   const [error, setError] = useState('')
   const [resultsLabel, setResultsLabel] = useState('')
   const [isAIMode, setIsAIMode] = useState(Boolean(launchWithAi))
-  const { scrollTo } = useLenisScroll({ enabled: !isAIMode })
+  const { scrollTo, lenisRef } = useLenisScroll({ enabled: true })
+
+  useEffect(() => {
+    if (!isAIMode) return undefined
+    const frame = requestAnimationFrame(() => {
+      scrollTo(0, { immediate: true })
+      lenisRef.current?.resize()
+    })
+    return () => cancelAnimationFrame(frame)
+  }, [isAIMode, scrollTo, lenisRef])
+
+  useEffect(() => {
+    if (!isAIMode) return undefined
+    const frame = requestAnimationFrame(() => lenisRef.current?.resize())
+    return () => cancelAnimationFrame(frame)
+  }, [isAIMode, aiResults.length, aiLoading, lenisRef])
   const [aiResults, setAiResults] = useState([])
   const [aiLoading, setAiLoading] = useState(false)
   const [aiError, setAiError] = useState('')
@@ -436,6 +451,7 @@ export default function HomePage({ launchWithAi = false, onBack }) {
               loading={aiLoading}
               error={aiError}
               watchlist={watchlist}
+              scrollTo={scrollTo}
               onBack={handleExitAIMode}
               onTryAnother={handleTryAnotherAIMood}
               onRecommend={handleAiRecommend}
