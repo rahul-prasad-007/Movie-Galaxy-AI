@@ -26,6 +26,14 @@
 html {
   overflow-x: clip;
   -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
 
 body {
@@ -1011,6 +1019,17 @@ body.light-mode .galaxy-bg {
   min-height: 0;
   padding-top: 0;
   transform: none;
+}
+
+.smooth-scroll-y {
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .smooth-scroll-y {
+    scroll-behavior: auto;
+  }
 }
 
 h1 {
@@ -2194,6 +2213,8 @@ ul#watchlist li {
   margin-top: -5px;
   max-height: min(300px, 45vh);
   overflow-y: auto;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
   box-shadow: 0 0 10px var(--accent1);
   transition: all 0.2s ease-in-out;
 }

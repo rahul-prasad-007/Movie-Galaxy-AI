@@ -1,5 +1,6 @@
 import { motion, useReducedMotion } from 'framer-motion'
 import { useEffect, useRef, useState } from 'react'
+import useForwardWheelToScroll from '../hooks/useForwardWheelToScroll'
 import MovieGrid from './MovieGrid'
 import popcornCta from '../assets/popcornCta.png'
 import { fetchDiscoverPopular, fetchMovieDetails, fetchTopRated, fetchTrending } from '../utils/tmdb'
@@ -126,7 +127,10 @@ export default function AIMode({
   const [watchlistPosters, setWatchlistPosters] = useState({})
   const textareaRef = useRef(null)
   const resultsRef = useRef(null)
+  const screenRef = useRef(null)
+  const scrollBodyRef = useRef(null)
   const hasResults = aiResults.length > 0
+  useForwardWheelToScroll(screenRef, scrollBodyRef)
   const prefersReduced = useReducedMotion()
 
   function resizePromptField() {
@@ -273,7 +277,7 @@ export default function AIMode({
   ]
 
   return (
-    <section className="ai-v2-screen">
+    <section className="ai-v2-screen" ref={screenRef}>
       <div className="ai-v2-ambient" aria-hidden>
         <div className="ai-v2-ambient__orb ai-v2-ambient__orb--violet" />
         <div className="ai-v2-ambient__orb ai-v2-ambient__orb--cyan" />
@@ -295,7 +299,7 @@ export default function AIMode({
         </div>
       </header>
 
-      <div className="ai-v2-scroll-body">
+      <div className="ai-v2-scroll-body smooth-scroll-y" ref={scrollBodyRef}>
       <div className="ai-v2-frame">
         <div className="ai-v2-page">
           <aside className="ai-v2-side ai-v2-side--left" aria-hidden>

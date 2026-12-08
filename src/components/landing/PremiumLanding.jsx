@@ -1,4 +1,3 @@
-import { useEffect } from 'react'
 import heroBg from '../../assets/heroBg.png'
 import LandingFeatures from './LandingFeatures'
 import LandingFooter from './LandingFooter'
@@ -9,11 +8,6 @@ import LandingHero from './LandingHero'
 
 /** Full-bleed `heroBg` only — no overlays. */
 export default function PremiumLanding({ onBrowse, onTryAI, onOpenFeedbacks }) {
-  useEffect(() => {
-    document.documentElement.classList.add('scroll-smooth')
-    return () => document.documentElement.classList.remove('scroll-smooth')
-  }, [])
-
   return (
     <div className="landing-root relative flex min-h-screen flex-col overflow-x-clip bg-black font-sans text-white antialiased">
       <div className="pointer-events-none fixed inset-0 z-0">

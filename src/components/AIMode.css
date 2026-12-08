@@ -37,7 +37,14 @@
   overflow-y: auto;
   overscroll-behavior: contain;
   padding: clamp(12px, 2vw, 20px) clamp(12px, 2vw, 24px) clamp(32px, 4vh, 48px);
+  scroll-behavior: smooth;
   -webkit-overflow-scrolling: touch;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ai-v2-scroll-body {
+    scroll-behavior: auto;
+  }
 }
 
 /* Animated color orbs — extra shine over galaxy */

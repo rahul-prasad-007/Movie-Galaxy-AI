@@ -30,7 +30,7 @@ export default function LandingFeedbacksPage({ onBack, onBrowse }) {
   const items = useMemo(() => getMergedFeedbacks(), [])
 
   return (
-    <div className="landing-root min-h-screen overflow-x-clip bg-[#030308] font-sans text-white antialiased">
+    <div className="landing-root smooth-scroll-y min-h-screen overflow-x-clip bg-[#030308] font-sans text-white antialiased">
       <div className="pointer-events-none fixed inset-0 z-0 opacity-40">
         <div
           className="absolute inset-0"

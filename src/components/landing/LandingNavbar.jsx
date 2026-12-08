@@ -22,7 +22,10 @@ function NavLogo({ onNavigate }) {
   return (
     <a
       href="#landing-home"
-      onClick={() => onNavigate?.('home')}
+      onClick={(event) => {
+        event.preventDefault()
+        onNavigate?.('home')
+      }}
       className="landing-nav-logo"
     >
       <span className="landing-nav-logo-icon" aria-hidden>
@@ -68,9 +71,26 @@ export default function LandingNavbar() {
     }
   }, [menuOpen])
 
+  function scrollToSection(id) {
+    const el = document.getElementById(`landing-${id}`)
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    }
+    const hash = id === 'home' ? '#landing-home' : `#landing-${id}`
+    if (window.location.hash !== hash) {
+      window.history.pushState(null, '', hash)
+    }
+  }
+
   function navigate(id) {
     setActiveId(id)
     setMenuOpen(false)
+    scrollToSection(id)
+  }
+
+  function onNavClick(event, id) {
+    event.preventDefault()
+    navigate(id)
   }
 
   return (
@@ -92,7 +112,7 @@ export default function LandingNavbar() {
                   <li key={id}>
                     <a
                       href={`#landing-${id}`}
-                      onClick={() => navigate(id)}
+                      onClick={(event) => onNavClick(event, id)}
                       className={`landing-nav-desktop-link${active ? ' landing-nav-desktop-link--active' : ''}`}
                       aria-current={active ? 'page' : undefined}
                     >
@@ -163,7 +183,7 @@ export default function LandingNavbar() {
                     <li key={id}>
                       <a
                         href={`#landing-${id}`}
-                        onClick={() => navigate(id)}
+                        onClick={(event) => onNavClick(event, id)}
                         className={`landing-nav-drawer-link${active ? ' landing-nav-drawer-link--active' : ''}`}
                         aria-current={active ? 'page' : undefined}
                       >
