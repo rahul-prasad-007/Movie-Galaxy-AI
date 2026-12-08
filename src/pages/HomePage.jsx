@@ -11,6 +11,7 @@ import Watchlist from '../components/Watchlist'
 import { enrichRecommendationItems } from '../utils/enrichAiMovies'
 import { fetchGroqMovieRecommendations } from '../utils/groq'
 import useDebounce from '../hooks/useDebounce'
+import useLenisScroll from '../hooks/useLenisScroll'
 import useVoiceSearchRecognition from '../hooks/useVoiceSearchRecognition'
 import useWatchlist from '../hooks/useWatchlist'
 import {
@@ -57,6 +58,7 @@ export default function HomePage({ launchWithAi = false, onBack }) {
   const [error, setError] = useState('')
   const [resultsLabel, setResultsLabel] = useState('')
   const [isAIMode, setIsAIMode] = useState(Boolean(launchWithAi))
+  const { scrollTo } = useLenisScroll({ enabled: !isAIMode })
   const [aiResults, setAiResults] = useState([])
   const [aiLoading, setAiLoading] = useState(false)
   const [aiError, setAiError] = useState('')
@@ -78,9 +80,11 @@ export default function HomePage({ launchWithAi = false, onBack }) {
 
   const scrollToResults = useCallback(() => {
     requestAnimationFrame(() => {
-      resultsRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+      if (resultsRef.current) {
+        scrollTo(resultsRef.current, { offset: -96 })
+      }
     })
-  }, [])
+  }, [scrollTo])
 
   useEffect(() => {
     async function loadGenres() {

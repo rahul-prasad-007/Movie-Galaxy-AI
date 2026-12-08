@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion'
 import { useMemo } from 'react'
+import useLenisScroll from '../hooks/useLenisScroll'
 import { getMergedFeedbacks } from '../utils/feedbacksStore'
 
 function StarRow({ n }) {
@@ -28,6 +29,7 @@ function formatWhen(ts) {
 
 export default function LandingFeedbacksPage({ onBack, onBrowse }) {
   const items = useMemo(() => getMergedFeedbacks(), [])
+  useLenisScroll({ enabled: true })
 
   return (
     <div className="landing-root smooth-scroll-y min-h-screen overflow-x-clip bg-[#030308] font-sans text-white antialiased">

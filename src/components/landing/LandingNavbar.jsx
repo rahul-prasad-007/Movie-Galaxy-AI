@@ -1,5 +1,6 @@
 import { AnimatePresence, motion } from 'framer-motion'
 import { useEffect, useState } from 'react'
+import { useSmoothScroll } from '../../context/SmoothScrollContext'
 
 const LINKS = [
   ['Home', 'home'],
@@ -40,6 +41,7 @@ function NavLogo({ onNavigate }) {
 }
 
 export default function LandingNavbar() {
+  const { scrollTo } = useSmoothScroll()
   const [activeId, setActiveId] = useState('home')
   const [menuOpen, setMenuOpen] = useState(false)
 
@@ -72,11 +74,9 @@ export default function LandingNavbar() {
   }, [menuOpen])
 
   function scrollToSection(id) {
-    const el = document.getElementById(`landing-${id}`)
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth', block: 'start' })
-    }
-    const hash = id === 'home' ? '#landing-home' : `#landing-${id}`
+    const target = id === 'home' ? '#landing-home' : `#landing-${id}`
+    scrollTo(target, { offset: -88 })
+    const hash = target
     if (window.location.hash !== hash) {
       window.history.pushState(null, '', hash)
     }

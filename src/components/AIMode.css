@@ -37,13 +37,23 @@
   overflow-y: auto;
   overscroll-behavior: contain;
   padding: clamp(12px, 2vw, 20px) clamp(12px, 2vw, 24px) clamp(32px, 4vh, 48px);
-  scroll-behavior: smooth;
-  -webkit-overflow-scrolling: touch;
+}
+
+.ai-v2-scroll-content {
+  width: 100%;
+  min-height: min-content;
+  will-change: transform;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .ai-v2-scroll-body {
-    scroll-behavior: auto;
+    overflow-x: hidden;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .ai-v2-scroll-content {
+    will-change: auto;
   }
 }
 

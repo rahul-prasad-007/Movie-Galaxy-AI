@@ -1,6 +1,6 @@
 import { motion, useReducedMotion } from 'framer-motion'
 import { useEffect, useRef, useState } from 'react'
-import useForwardWheelToScroll from '../hooks/useForwardWheelToScroll'
+import useLenisScroll from '../hooks/useLenisScroll'
 import MovieGrid from './MovieGrid'
 import popcornCta from '../assets/popcornCta.png'
 import { fetchDiscoverPopular, fetchMovieDetails, fetchTopRated, fetchTrending } from '../utils/tmdb'
@@ -127,10 +127,16 @@ export default function AIMode({
   const [watchlistPosters, setWatchlistPosters] = useState({})
   const textareaRef = useRef(null)
   const resultsRef = useRef(null)
-  const screenRef = useRef(null)
-  const scrollBodyRef = useRef(null)
+  const [screenEl, setScreenEl] = useState(null)
+  const [scrollWrapper, setScrollWrapper] = useState(null)
+  const [scrollContent, setScrollContent] = useState(null)
   const hasResults = aiResults.length > 0
-  useForwardWheelToScroll(screenRef, scrollBodyRef)
+  const { scrollTo } = useLenisScroll({
+    wrapper: scrollWrapper,
+    content: scrollContent,
+    eventsTarget: screenEl,
+    enabled: Boolean(scrollWrapper && scrollContent && screenEl),
+  })
   const prefersReduced = useReducedMotion()
 
   function resizePromptField() {
@@ -151,12 +157,12 @@ export default function AIMode({
   }, [])
 
   useEffect(() => {
-    if (!hasResults || loading) return
+    if (!hasResults || loading || !resultsRef.current) return undefined
     const frame = requestAnimationFrame(() => {
-      resultsRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+      scrollTo(resultsRef.current, { offset: -88 })
     })
     return () => cancelAnimationFrame(frame)
-  }, [hasResults, loading, aiResults.length])
+  }, [hasResults, loading, aiResults.length, scrollTo])
 
   useEffect(() => {
     let cancelled = false
@@ -277,7 +283,7 @@ export default function AIMode({
   ]
 
   return (
-    <section className="ai-v2-screen" ref={screenRef}>
+    <section className="ai-v2-screen" ref={setScreenEl}>
       <div className="ai-v2-ambient" aria-hidden>
         <div className="ai-v2-ambient__orb ai-v2-ambient__orb--violet" />
         <div className="ai-v2-ambient__orb ai-v2-ambient__orb--cyan" />
@@ -299,7 +305,8 @@ export default function AIMode({
         </div>
       </header>
 
-      <div className="ai-v2-scroll-body smooth-scroll-y" ref={scrollBodyRef}>
+      <div className="ai-v2-scroll-body" ref={setScrollWrapper}>
+      <div className="ai-v2-scroll-content" ref={setScrollContent}>
       <div className="ai-v2-frame">
         <div className="ai-v2-page">
           <aside className="ai-v2-side ai-v2-side--left" aria-hidden>
@@ -531,6 +538,7 @@ export default function AIMode({
             ))}
           </aside>
         </div>
+      </div>
       </div>
       </div>
     </section>

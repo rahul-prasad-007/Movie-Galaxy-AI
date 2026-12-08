@@ -1,3 +1,5 @@
+import { SmoothScrollProvider } from '../../context/SmoothScrollContext'
+import useLenisScroll from '../../hooks/useLenisScroll'
 import heroBg from '../../assets/heroBg.png'
 import LandingFeatures from './LandingFeatures'
 import LandingFooter from './LandingFooter'
@@ -8,7 +10,10 @@ import LandingHero from './LandingHero'
 
 /** Full-bleed `heroBg` only — no overlays. */
 export default function PremiumLanding({ onBrowse, onTryAI, onOpenFeedbacks }) {
+  const { scrollTo } = useLenisScroll({ enabled: true })
+
   return (
+    <SmoothScrollProvider scrollTo={scrollTo}>
     <div className="landing-root relative flex min-h-screen flex-col overflow-x-clip bg-black font-sans text-white antialiased">
       <div className="pointer-events-none fixed inset-0 z-0">
         <div
@@ -31,5 +36,6 @@ export default function PremiumLanding({ onBrowse, onTryAI, onOpenFeedbacks }) {
         </main>
       </div>
     </div>
+    </SmoothScrollProvider>
   )
 }
