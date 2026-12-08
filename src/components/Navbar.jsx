@@ -1,7 +1,12 @@
-export default function Navbar({ onBack, onOpenAIMode, showAIModeButton }) {
+export default function Navbar({
+  onBack,
+  onOpenAIMode,
+  showAIModeButton,
+  compact = false,
+}) {
   return (
-    <header className="navbar navbar--sticky">
-      <div className="navbar-topbar">
+    <header className={`navbar${compact ? ' navbar--compact' : ''}`}>
+      <div className="navbar-topbar navbar-topbar--sticky">
         {onBack ?
           <button type="button" className="navbar-back-btn" onClick={onBack}>
             ← Back

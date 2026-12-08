@@ -80,11 +80,15 @@ export default function HomePage({ launchWithAi = false, onBack }) {
 
   const scrollToResults = useCallback(() => {
     requestAnimationFrame(() => {
-      if (resultsRef.current) {
-        scrollTo(resultsRef.current, { offset: -96 })
-      }
+      if (!resultsRef.current) return
+      const topbar = document.querySelector('.navbar-topbar--sticky')
+      const topInset = topbar?.getBoundingClientRect().height ?? 72
+      scrollTo(resultsRef.current, { offset: -(topInset + 16) })
     })
   }, [scrollTo])
+
+  const navbarCompact =
+    movieCards.length > 0 || Boolean(resultsLabel) || loading
 
   useEffect(() => {
     async function loadGenres() {
@@ -350,6 +354,7 @@ export default function HomePage({ launchWithAi = false, onBack }) {
             setAiError('')
           }}
           showAIModeButton
+          compact={navbarCompact}
         />
       : null}
 
